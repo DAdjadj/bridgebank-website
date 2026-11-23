@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.11.21",
+      "type": "release",
+      "title": "Bridge Budget 2026.11.21",
+      "date": "2026-11-23",
+      "version": "2026.11.21",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Money on its way waits until it clears:** money coming in that your bank still shows as pending no longer counts in Ready to Assign, category Available or account balances until it clears. Spending that has not cleared and money you type in yourself count as before.\n- **Clearer sidebar totals:** All accounts now always counts every account. The headings are now \"For budgeting\" and \"For tracking\", and the For budgeting total stands out. The setting \"Leave tracking accounts out of All accounts\" is gone.\n- **Diagnostics:** Settings > Diagnostics shows how your server is set up and its recent log lines, handy when you write to support.\n- **Stronger licence check:** your server now keeps a signed licence and renews it by itself. Nothing to do on your side."
+    },
+    {
       "id": "release-2026.11.17",
       "type": "release",
       "title": "Bridge Budget 2026.11.17",
