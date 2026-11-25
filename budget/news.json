@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.11.24",
+      "type": "release",
+      "title": "Bridge Budget 2026.11.24",
+      "date": "2026-11-25",
+      "version": "2026.11.24",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Future transactions count from their day:** a transaction dated after today no longer counts in Ready to Assign, category Available or account balances until its day comes. Future rows look faded, and when the newest are on top a line marks where today starts. A bill whose payment is dated later stays due until then."
+    },
+    {
       "id": "release-2026.11.21",
       "type": "release",
       "title": "Bridge Budget 2026.11.21",
