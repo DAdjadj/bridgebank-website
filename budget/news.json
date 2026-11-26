@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.11.26",
+      "type": "release",
+      "title": "Bridge Budget 2026.11.26",
+      "date": "2026-11-26",
+      "version": "2026.11.26",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Future transactions show in Schedules:** a transaction dated after today now appears on the Schedules page among your schedules, by date and marked Transaction, so a one-off future payment no longer needs a schedule. Click it to open it."
+    },
+    {
       "id": "release-2026.11.24",
       "type": "release",
       "title": "Bridge Budget 2026.11.24",
