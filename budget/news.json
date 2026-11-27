@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.11.26.2",
+      "type": "release",
+      "title": "Bridge Budget 2026.11.26.2",
+      "date": "2026-11-27",
+      "version": "2026.11.26.2",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Schedules after deleting a schedule:** a future transaction that was linked to a schedule you deleted now shows on the Schedules page again, marked Transaction."
+    },
+    {
       "id": "release-2026.11.26",
       "type": "release",
       "title": "Bridge Budget 2026.11.26",
