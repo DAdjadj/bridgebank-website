@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YNAB targets vs Actual Budget goal templates · Bridge Budget</title>
+<meta name="description" content="YNAB targets and Actual Budget goal templates side by side: how to switch templates on, the #template line for each kind of YNAB target, what templates do that targets can't, and how to get clickable targets on your own server.">
+<link rel="canonical" href="https://bridgebank.app/guides/ynab-targets-vs-actual-goal-templates">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bridgebank.app/guides/ynab-targets-vs-actual-goal-templates">
+<meta property="og:title" content="YNAB targets vs Actual Budget goal templates">
+<meta property="og:description" content="The same idea written two ways: the template line for each kind of YNAB target, and where each is stronger.">
+<meta property="og:image" content="https://bridgebank.app/media/budget-budget-light.jpg">
+<link rel="icon" href="/media/bridge-budget.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "YNAB targets vs Actual Budget goal templates",
+  "description": "How YNAB targets and Actual Budget goal templates compare, the template line for each kind of target, and a way to click targets instead of typing them.",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": { "@type": "Person", "name": "David Alves", "url": "https://david-alves.com" },
+  "publisher": { "@type": "Organization", "name": "Bridge Budget", "url": "https://bridgebank.app/budget" },
+  "mainEntityOfPage": "https://bridgebank.app/guides/ynab-targets-vs-actual-goal-templates",
+  "image": "https://bridgebank.app/media/budget-budget-light.jpg"
+}
+</script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f7f9;
+    --card: #ffffff;
+    --header-bg: rgba(255,255,255,0.86);
+    --line: #e6e8ec;
+    --line-strong: #d5d9e0;
+    --text: #0f172a;
+    --text-2: #475569;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --link: var(--accent);
+    --green: #059669;
+    --red: #dc2626;
+    --chip: #eef0f4;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --bg-soft: #0f1629;
+      --card: #121a2e;
+      --header-bg: rgba(11,16,32,0.86);
+      --line: #1e293b;
+      --line-strong: #2d3a52;
+      --text: #e6e9ef;
+      --text-2: #b6c0d0;
+      --muted: #8d98ab;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: #14213d;
+      --link: #8ab4ff;
+      --green: #34d399;
+      --red: #f87171;
+      --chip: #1a2338;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: -0.2px; }
+  .logo:hover { text-decoration: none; }
+  .logo svg { width: 32px; height: 32px; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-links a { color: var(--text-2); font-size: 15px; font-weight: 500; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 10px; border: 1px solid transparent; white-space: nowrap; }
+  .btn:hover { text-decoration: none; }
+  .btn-primary, .nav-links a.btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+  .btn-outline { background: var(--card); color: var(--text); border-color: var(--line-strong); }
+  .btn-sm { padding: 8px 14px; font-size: 14px; }
+
+  article { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+  .eyebrow { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+  h1 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 20px; text-wrap: balance; }
+  .lead { font-size: 19px; color: var(--text-2); }
+  h2 { font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 56px 0 14px; scroll-margin-top: 80px; }
+  h3 { font-size: 18px; letter-spacing: -0.01em; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  article ul, article ol { margin: 0 0 16px; padding-left: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  article li { min-width: 0; }
+  article li::marker { color: var(--muted); }
+  strong { color: var(--text); }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: var(--chip); padding: 1px 6px; border-radius: 5px; word-break: break-word; }
+  pre { font-family: 'JetBrains Mono', monospace; font-size: 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 0 0 16px; line-height: 1.55; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  .note { border: 1px solid var(--line); background: var(--bg-soft); border-radius: var(--radius); padding: 18px 20px; margin: 28px 0 0; font-size: 16px; color: var(--text-2); }
+  .note p:last-child { margin-bottom: 0; }
+  .answer { border: 1px solid var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--card); border-radius: var(--radius); padding: 20px 22px; margin: 28px 0 0; }
+  .answer h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.01em; }
+  .answer ul { margin: 0; }
+  .toc { margin: 28px 0 0; font-size: 15px; }
+  .toc ol { margin: 6px 0 0; }
+
+  .steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 18px; margin: 18px 0 20px; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 44px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
+  .steps h3 { margin: 2px 0 6px; }
+
+  .table-wrap { overflow-x: auto; margin: 16px 0 20px; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  table.wide { min-width: 520px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--bg-soft); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.yes { color: var(--green); font-weight: 600; }
+  td.no { color: var(--muted); }
+  .fine { font-size: 14px; color: var(--muted); }
+
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-weight: 600; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ''; position: absolute; right: 6px; top: 22px; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+  .faq details[open] summary::after { transform: rotate(-135deg); top: 26px; }
+  .faq .a { padding: 0 0 16px; color: var(--text-2); font-size: 16px; }
+
+  .cta { margin-top: 48px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); }
+  .cta h2 { margin: 0 0 8px; font-size: 22px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  footer { padding: 32px 0 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  footer .legal { margin-top: 10px; font-size: 12px; }
+
+  @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
+  @media (max-width: 560px) {
+    .container { padding-left: 16px; padding-right: 16px; }
+    article { padding: 40px 16px 56px; }
+    .steps > li { padding-left: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="/budget" class="logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="bb"><path d="M14 52V30a18 18 0 0 1 36 0v22z"/></clipPath></defs><rect width="64" height="64" rx="15" fill="#2563eb"/><g clip-path="url(#bb)" fill="#fff"><rect x="14" width="10" height="64"/><rect x="27" width="10" height="64" opacity=".72"/><rect x="40" width="10" height="64" opacity=".42"/></g></svg>
+      Bridge Budget
+    </a>
+    <nav class="nav-links">
+      <a href="/guides/">Guides</a>
+      <a href="/budget">Bridge Budget</a>
+      <a href="/">Bridge Bank</a>
+      <a href="/budget/setup" class="btn btn-primary btn-sm">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="eyebrow">Guide · Updated 30 November 2026</div>
+  <h1>YNAB targets vs Actual Budget goal templates</h1>
+  <p class="lead">Both answer the same question: how much does this category need this month? YNAB calls the answer a target and you set it with a few clicks. Actual Budget calls it a goal template and you type it as a line of text. This guide puts them side by side, shows the template line for each kind of YNAB target, and says where each one is stronger.</p>
+
+  <div class="note">
+    <p>I'm David Alves, and I make Bridge Budget, the third option on this page. Actual's free templates come first, because they do the job and some people prefer them.</p>
+  </div>
+
+  <section class="answer" aria-labelledby="short">
+    <h2 id="short">The short answer</h2>
+    <ul>
+      <li><strong>Happy to type a line per category:</strong> Actual's goal templates are free and can do everything a YNAB target does, plus a few things YNAB can't. They are still marked experimental.</li>
+      <li><strong>Want targets you click, the way YNAB has them:</strong> Bridge Budget adds that screen on top of Actual's engine, and turns template lines you already wrote into targets.</li>
+    </ul>
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#same">The same idea, two ways to write it</a></li>
+      <li><a href="#on">Turning templates on in Actual</a></li>
+      <li><a href="#translate">Each YNAB target as a template line</a></li>
+      <li><a href="#more">What templates can do that targets can't</a></li>
+      <li><a href="#daily">What's different day to day</a></li>
+      <li><a href="#bridge">Targets you click: Bridge Budget</a></li>
+      <li><a href="#compare">Side by side</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="same">The same idea, two ways to write it</h2>
+  <p>A YNAB target lives on the category. You pick how often (weekly, monthly, yearly or custom), an amount, and what should happen next time: <strong>set aside another</strong> amount whatever is left over, or <strong>refill up to</strong> the amount, counting what is left. Custom targets can also ask to <strong>have a balance of</strong> an amount.</p>
+  <p>An Actual goal template lives in the category's notes. It is one line that starts with <code>#template</code>, for example:</p>
+<pre><code>#template 200</code></pre>
+  <p>That line means "budget 200 here every month". Several lines in one note add up. Amounts are written without a currency symbol or thousands separators, with a period for decimals, as <a href="https://actualbudget.org/docs/experimental/goal-templates" target="_blank" rel="noopener">Actual's templates page</a> describes.</p>
+
+  <h2 id="on">Turning templates on in Actual</h2>
+  <ol class="steps">
+    <li>
+      <h3>Switch the feature on</h3>
+      <p>Open <strong>Settings</strong>, go to <strong>Experimental features</strong> and tick <strong>Goal templates</strong>. Actual shows a warning above that list that experimental features aren't fully tested, so keep a backup of your budget.</p>
+    </li>
+    <li>
+      <h3>Write a line in each category's notes</h3>
+      <p>Open the category's note and add a <code>#template</code> line. The table below has one for each kind of YNAB target.</p>
+    </li>
+    <li>
+      <h3>Check, then apply</h3>
+      <p>In the menu of the budget month, <strong>Check templates</strong> tells you if a line can't be read. <strong>Apply budget template</strong> fills the categories that have nothing budgeted yet this month. <strong>Overwrite with budget template</strong> fills every category and replaces what was there.</p>
+    </li>
+  </ol>
+
+  <h2 id="translate">Each YNAB target as a template line</h2>
+  <div class="table-wrap">
+    <table class="wide">
+      <thead><tr><th>YNAB target</th><th>Actual template line</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly, set aside another 200</td><td><code>#template 200</code></td></tr>
+        <tr><td>Monthly, refill up to 200</td><td><code>#template up to 200</code></td></tr>
+        <tr><td>Weekly, set aside another 50</td><td><code>#template 50 repeat every week starting 2026-12-07</code></td></tr>
+        <tr><td>Weekly, refill up to 50</td><td><code>#template up to 50 per week starting 2026-12-07</code></td></tr>
+        <tr><td>Yearly, 600 by December</td><td><code>#template 600 by 2026-12 repeat every year</code></td></tr>
+        <tr><td>Custom, 1200 by June 2027, once</td><td><code>#template 1200 by 2027-06</code></td></tr>
+        <tr><td>Custom, 1200 by June 2027, then every 6 months</td><td><code>#template 1200 by 2027-06 repeat every 6 months</code></td></tr>
+        <tr><td>Have a balance of 5000</td><td><code>#goal 5000</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">Dates are written year first: <code>2026-12</code> is a month, <code>2026-12-07</code> is a day. The weekly lines start counting from the date you give, so pick the weekday you want. These are the same lines Bridge Budget writes for each kind of target.</p>
+
+  <h2 id="more">What templates can do that targets can't</h2>
+  <ul>
+    <li><strong>A share of your income:</strong> <code>#template 10% of all income</code>.</li>
+    <li><strong>What you usually spend:</strong> <code>#template average 3 months</code> budgets the average of the last three months.</li>
+    <li><strong>The same as a year ago:</strong> <code>#template copy from 12 months ago</code>.</li>
+    <li><strong>Follow a scheduled bill:</strong> <code>#template schedule Internet</code> saves for the schedule named Internet, so the amount and date come from the bill itself.</li>
+    <li><strong>Whatever is left:</strong> <code>#template remainder</code>.</li>
+    <li><strong>An order of importance:</strong> <code>#template-1</code>, <code>#template-2</code> and so on. Lower numbers are filled first, and a template with a priority never takes more than is available.</li>
+  </ul>
+
+  <h2 id="daily">What's different day to day</h2>
+  <ul>
+    <li><strong>Setting one up.</strong> In YNAB you click through a small form. In Actual you type the line, and a typo means the line isn't read until you fix it. Check templates finds those.</li>
+    <li><strong>Funding.</strong> YNAB's targets show what each category still needs as you go. Actual's templates do their work when you run Apply budget template for the month.</li>
+    <li><strong>Seeing progress.</strong> After templates have run, Actual colors the category's balance: green when the goal is met, yellow with a small ring that fills up when it isn't yet.</li>
+    <li><strong>Moving from YNAB.</strong> Actual's YNAB import doesn't bring targets, so each one has to be typed again. The <a href="/guides/ynab-to-actual-budget">YNAB to Actual guide</a> covers the whole move.</li>
+  </ul>
+
+  <h2 id="bridge">Targets you click: Bridge Budget</h2>
+  <p><a href="/budget">Bridge Budget</a> is built on Actual's open-source engine and stores targets as the same templates. What it adds is the screen: a target panel on each category instead of a line in the notes, and nothing to switch on under Experimental features.</p>
+  <ul>
+    <li><strong>The same choices as YNAB:</strong> Weekly, Monthly, Yearly or Custom, an amount, and whether to put in the amount each time, top up to it, or keep a balance.</li>
+    <li><strong>Schedule targets:</strong> pick one or more bills from Schedules and the category saves for them, a little every month or in full in the month each is due.</li>
+    <li><strong>What's still needed, in words:</strong> each category says "Funded" or how much more it needs this month, and <strong>Fund targets</strong> assigns what your targets need in one click.</li>
+    <li><strong>Your template lines carry over.</strong> If your categories already have <code>#template</code> lines, Bridge Budget shows <strong>Convert to targets</strong>. One click turns them into targets you edit in the panel and removes the lines from the notes. A category with a line it can't read is left exactly as it is and named, so nothing is dropped quietly.</li>
+    <li><strong>Coming from YNAB:</strong> the import brings your targets across with everything else.</li>
+  </ul>
+  <p class="fine">Templates the panel has no form for, such as a share of income or an average, keep working and show as a custom rule.</p>
+  <p>The trial is free for 30 days and needs no card. If you don't buy, nothing is lost: your budget opens on the classic Actual screen, which stays free. A license is €69, once, with updates included.</p>
+
+  <h2 id="compare">Side by side</h2>
+  <div class="table-wrap">
+    <table class="wide">
+      <thead><tr><th></th><th>YNAB targets</th><th>Actual goal templates</th><th>Bridge Budget targets</th></tr></thead>
+      <tbody>
+        <tr><td>How you set one</td><td>A form on the category</td><td>A line in the category's notes</td><td>A form on the category</td></tr>
+        <tr><td>Weekly, monthly, yearly, by a date</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Set aside another / refill up to</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Follow a scheduled bill</td><td>Not covered here</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Share of income, averages, remainder</td><td>Not covered here</td><td class="yes">Yes</td><td>Kept if already written, as a custom rule</td></tr>
+        <tr><td>Status</td><td>Part of the app</td><td>Experimental, switched on in Settings</td><td>Part of the app</td></tr>
+        <tr><td>Where your budget lives</td><td>YNAB's servers</td><td>Your own server</td><td>Your own server</td></tr>
+        <tr><td>Price</td><td>US$109 a year</td><td>Free and open source</td><td>€69 once, 30-day free trial</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">YNAB's price is the yearly plan listed on ynab.com in November 2026. "Not covered here" means I couldn't confirm it on YNAB's own pages, so I left it out rather than guess.</p>
+
+  <h2 id="questions">Questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Are goal templates safe to use if they're experimental?</summary>
+      <div class="a">Experimental means Actual may still change how they work, and Actual's own warning says experimental features aren't fully tested. Keep a backup of your budget, which is good practice anyway.</div>
+    </details>
+    <details>
+      <summary>Do templates fund my categories automatically each month?</summary>
+      <div class="a">No. They work when you choose Apply budget template or Overwrite with budget template in the month's menu.</div>
+    </details>
+    <details>
+      <summary>Can I put more than one template in a category?</summary>
+      <div class="a">Yes. Each goes on its own line in the note, and their amounts add up.</div>
+    </details>
+    <details>
+      <summary>I already wrote templates in Actual. Do I lose them in Bridge Budget?</summary>
+      <div class="a">No. They keep working as they are, and Convert to targets turns them into targets you can edit in the panel. A line that can't be read is left untouched.</div>
+    </details>
+    <details>
+      <summary>Can I go back from Bridge Budget to plain Actual?</summary>
+      <div class="a">Yes. Underneath it's a standard Actual budget. Put the Actual image back in your compose file and your budget opens as it is, without the Bridge Budget screens.</div>
+    </details>
+  </div>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Targets without the typing</h2>
+    <p>Try Bridge Budget free for 30 days. No card, and it runs on your own server.</p>
+    <div class="cta-row">
+      <a href="/budget/setup" class="btn btn-primary">Start the free trial</a>
+      <a href="/budget" class="btn btn-outline">See what Bridge Budget adds</a>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer>
+  <div class="container">
+    <span>Written by <a href="https://david-alves.com/building/" target="_blank" rel="noopener">David Alves</a>, maker of Bridge Budget, Bridge Bank and Klartion</span>
+    <span><a href="/guides/">Guides</a> · <a href="/budget">Bridge Budget</a> · <a href="/">Bridge Bank</a> · <a href="/privacy">Privacy</a></span>
+  </div>
+  <div class="container legal">YNAB is a trademark of YNAB LLC. Actual Budget is an open-source project. Bridge Budget is not affiliated with or endorsed by either.</div>
+</footer>
+
+</body>
+</html>
