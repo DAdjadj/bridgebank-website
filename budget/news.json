@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.02.2",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.02.2",
+      "date": "2026-12-02",
+      "version": "2026.12.02.2",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Ready to Assign below zero:** it now tells you how much to take back, and the Take back list shows only categories that still have money."
+    },
+    {
       "id": "release-2026.12.02",
       "type": "release",
       "title": "Bridge Budget 2026.12.02",
