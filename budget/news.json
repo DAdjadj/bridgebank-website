@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.02",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.02",
+      "date": "2026-12-02",
+      "version": "2026.12.02",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Category list:** Ready to Assign now sits at the top of the category list (under Inflow), so money coming in is quicker to file."
+    },
+    {
       "id": "release-2026.11.26.2",
       "type": "release",
       "title": "Bridge Budget 2026.11.26.2",
