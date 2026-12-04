@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.04.2",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.04.2",
+      "date": "2026-12-04",
+      "version": "2026.12.04.2",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Planned money on its way:** money coming in from a schedule now counts as on its way until it arrives, marked Planned in the list. Once you link the payment to its schedule, it counts only once.\n- **Clearer notices:** transactions without a category now say they \"need a category\"."
+    },
+    {
       "id": "release-2026.12.04",
       "type": "release",
       "title": "Bridge Budget 2026.12.04",
