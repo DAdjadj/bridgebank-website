@@ -336,7 +336,7 @@ docker compose up -d</div>
     <div class="info-card-title">Stripe payouts</div>
     <div class="info-card-body">
       <p>If you get paid through Stripe, Bridge Bank can add each payout to your budget <strong>before it reaches your bank</strong>, dated the day it arrives. Sales still pending in Stripe show as an estimate until Stripe makes the payout. When the bank deposit comes in, it takes over the same transaction, so nothing shows twice. Bridge Budget counts these from the day they arrive; Actual Budget counts a future-dated transaction as soon as it's added.</p>
-      <p>In Stripe, go to <strong>Developers → API keys → Create restricted key</strong>. Set <strong>Balance</strong> and <strong>Payouts</strong> to <strong>Read</strong> and leave everything else as None. Then, in Bridge Bank, open the <strong>Bank</strong> page, choose <strong>Stripe payouts</strong>, paste the key and pick the Actual Budget account your bank syncs into. It uses one account slot.</p>
+      <p>In Stripe, go to <strong>Developers → API keys → Create secret key</strong>. Choose <strong>Building your own integration</strong>, then <strong>Custom permissions</strong>, set <strong>Balance</strong> and <strong>Payouts</strong> to <strong>Read</strong> and create the key. Then, in Bridge Bank, open the <strong>Bank</strong> page, choose <strong>Stripe payouts</strong>, paste the key and pick the Actual Budget account your bank syncs into. It uses one account slot.</p>
     </div>
   </div>
 
