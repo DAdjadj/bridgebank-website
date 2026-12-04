@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.04",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.04",
+      "date": "2026-12-04",
+      "version": "2026.12.04",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Money on its way:** money coming in that's dated after today now shows as on its way, whether your bank sent it or you typed it in. It's in the on its way totals (Ready to Assign, categories, accounts) until its day comes."
+    },
+    {
       "id": "release-2026.12.02.2",
       "type": "release",
       "title": "Bridge Budget 2026.12.02.2",
