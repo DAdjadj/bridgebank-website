@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.04.3",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.04.3",
+      "date": "2026-12-04",
+      "version": "2026.12.04.3",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Planned payments in date order:** upcoming and missed schedule payments now sit among your other transactions by date, instead of always at the top of the list. The running balance counts them where they fall."
+    },
+    {
       "id": "release-2026.12.04.2",
       "type": "release",
       "title": "Bridge Budget 2026.12.04.2",
