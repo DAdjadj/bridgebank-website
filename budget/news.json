@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.05",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.05",
+      "date": "2026-12-05",
+      "version": "2026.12.05",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Number on the iPhone app icon:** Bridge Budget for iPhone can now show how many transactions need a category right on its app icon, kept up to date by your server even while the app is closed. Turn it on in the iPhone app under Settings > Needs a category. Only the number passes through Bridge Bank's push service: no payees, amounts or names."
+    },
+    {
       "id": "release-2026.12.04.3",
       "type": "release",
       "title": "Bridge Budget 2026.12.04.3",
