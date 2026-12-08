@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.08.2",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.08.2",
+      "date": "2026-12-08",
+      "version": "2026.12.08.2",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Drag to reorder:** On the budget, drag a category by its name to move it up or down or into another group, and drag a group to change the order of your groups."
+    },
+    {
       "id": "release-2026.12.08",
       "type": "release",
       "title": "Bridge Budget 2026.12.08",
