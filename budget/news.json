@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.08",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.08",
+      "date": "2026-12-08",
+      "version": "2026.12.08",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Ready to Assign everywhere:** When your budget has one income category, transactions and schedules now show it as Ready to Assign, the same name you pick it by.\n- **API keys:** Create and revoke a key for one budget under Settings, Security, so your own scripts and tools can reach it without your password.\n- **Tidier list pages:** Schedules, payees, rules and tags now keep their buttons in a toolbar above the list.\n- **Running balance both ways:** The running balance now shows when transactions are sorted oldest first too.\n- **Schedule fixes:** A finished schedule no longer grabs new transactions, and a payment you post early no longer comes back.\n- **Faster and sturdier:** Budgets open faster, and a device with a wrong clock can no longer break syncing for everyone."
+    },
+    {
       "id": "release-2026.12.05",
       "type": "release",
       "title": "Bridge Budget 2026.12.05",
