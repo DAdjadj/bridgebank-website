@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "release-2026.12.19.2",
+      "type": "release",
+      "title": "Bridge Budget 2026.12.19.2",
+      "date": "2026-12-19",
+      "version": "2026.12.19.2",
+      "url": "https://bridgebank.app/budget/setup#update",
+      "body": "- **Loans count down by themselves:** On a schedule paid Until paid off, Left to pay now goes down with every payment linked to it, by the amount you really paid. It also shows your next payment and how many are left. You can still type a new amount at any time.\n- **Loans you already have:** If you changed the total yourself, the last number you typed counts as what was left that day, so nothing is taken off twice. If it looks too high, type what is left and it carries on from there.\n- **Missed payments stay put:** Changing a loan no longer skips a payment you have not made yet, and a loan paid off early is marked as finished."
+    },
+    {
       "id": "release-2026.12.08.2",
       "type": "release",
       "title": "Bridge Budget 2026.12.08.2",
